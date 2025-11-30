@@ -21,6 +21,7 @@ type AppConfig struct {
 	MazeGeneration MazeGenerationConfig `toml:"maze_generation"`
 	Pipes          PipesConfig          `toml:"pipes"`
 	MatrixRain     MatrixRainConfig     `toml:"matrix_rain"`
+	WormTunnel     WormTunnelConfig     `toml:"worm_tunnel"`
 }
 
 type GlobalConfig struct {
@@ -70,6 +71,10 @@ type MatrixRainConfig struct {
 	SpawnChance float64 `toml:"spawn_chance"`
 }
 
+type WormTunnelConfig struct {
+	TimeScale float64 `toml:"time_scale"`
+}
+
 func NewDefaultConfig() AppConfig {
 	return AppConfig{
 		Global: GlobalConfig{
@@ -112,6 +117,9 @@ func NewDefaultConfig() AppConfig {
 			FrameLimit:  0,
 			TrailLength: 25,
 			SpawnChance: 0.25,
+		},
+		WormTunnel: WormTunnelConfig{
+			TimeScale: 0.5,
 		},
 	}
 }
