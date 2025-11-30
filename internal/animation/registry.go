@@ -9,6 +9,7 @@ import (
 	"main.go/internal/animation/matrixrain"
 	"main.go/internal/animation/mazegenprim"
 	"main.go/internal/animation/pipes"
+	"main.go/internal/animation/wormtunnel"
 )
 
 func GetAvailableAnimations(config config.AppConfig) []base.IAnimation {
@@ -19,5 +20,6 @@ func GetAvailableAnimations(config config.AppConfig) []base.IAnimation {
 		(&boids.Boids{}).New(config),
 		(&pipes.Pipes{}).New(config),
 		(&matrixrain.MatrixRain{}).New(config),
+		(&wormtunnel.WormTunnel{}).New(config),
 	}
 }
